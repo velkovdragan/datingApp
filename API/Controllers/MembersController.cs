@@ -24,7 +24,7 @@ namespace API.Controllers
         [HttpGet("{id}")]  //localhost:5001/api/members/bob-id
         public async Task<ActionResult<AppUser>> GetMember(string id)
         {
-            var member = context.Users.Find(id);
+            var member =await context.Users.FindAsync(id);
 
             if(member ==null)return NotFound();
 
